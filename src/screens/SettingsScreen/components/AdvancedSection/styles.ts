@@ -30,6 +30,11 @@ const styles = StyleSheet.create({
 		color: COLORS.textMuted,
 		marginTop: 8,
 	},
+	fixedSeedBtn: {
+		paddingHorizontal: 10,
+		paddingVertical: 10,
+		marginRight: 5,
+	},
 	resetBtn: {
 		position: "absolute",
 		top: 0,

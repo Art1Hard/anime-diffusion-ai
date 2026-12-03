@@ -110,6 +110,35 @@ export const MODEL_DEFAULT_PRESETS: IModelPreset[] = [
 	}),
 
 	createPreset({
+		name: "Silvermoon Mix v2.3",
+		type: "ANIMA",
+		description: "Очень хорошая модель для аниме!",
+		path: "SilvermoonMix-Anima29B-Evolved-V2.3",
+		hash: "3ecc8aa43b",
+		params: {
+			basePrompt: "",
+			baseNegativePrompt: "",
+			steps: 26,
+			cfgScale: 3,
+			width: 832,
+			height: 1216,
+			samplerName: "Euler a",
+			scheduler: "Simple",
+			hrUpscaler: "RealESRGAN_x4plus_anime_6B",
+			hrScale: 1.5,
+			hrSecondPassSteps: 13,
+			hrCfg: 3,
+			denoisingStrength: 0.3,
+			overrideSettings: {
+				forgeAdditionalModules: [
+					"N:\\SDForgeNeo\\sd-webui-forge-neo\\models\\VAE\\qwen_image_vae.safetensors",
+					"N:\\SDForgeNeo\\sd-webui-forge-neo\\models\\text_encoder\\qwen_3_06b_base.safetensors",
+				],
+			},
+		},
+	}),
+
+	createPreset({
 		name: "WAI ANIMA v1.0",
 		type: "ANIMA",
 		description:

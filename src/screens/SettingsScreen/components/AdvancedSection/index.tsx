@@ -5,12 +5,15 @@ import StyledTextInput from "@/components/ui/StyledTextInput";
 import { Ionicons } from "@expo/vector-icons";
 import styles from "./styles";
 import COLORS from "@/constants/colors";
-import { useGenerationSettingsStore } from "@/store";
+import { useGenerationSettingsStore, useGenerationStore } from "@/store";
 import ToggleCard from "../ui/ToggleCard";
+import StyledButton from "@/components/ui/StyledButton";
 
 const AdvancedSection = () => {
 	const seed = useGenerationSettingsStore((gs) => gs.seed);
 	const setSeed = useGenerationSettingsStore((gs) => gs.setSeed);
+
+	const imageInfo = useGenerationStore((s) => s.lastImageInfo);
 
 	const isDetailedFace = useGenerationSettingsStore((gs) => gs.isDetailedFace);
 	const toggleDetailedFace = useGenerationSettingsStore(
@@ -25,6 +28,21 @@ const AdvancedSection = () => {
 			<View style={styles.paramCard}>
 				<View style={styles.paramHeader}>
 					<Text style={styles.paramLabel}>Seed</Text>
+					<StyledButton
+						variant="mutedRounded"
+						icon={{
+							name: seed > 0 ? "lock-closed-outline" : "lock-open-outline",
+							size: 18,
+						}}
+						style={styles.fixedSeedBtn}
+						onPress={() => {
+							const targetSeed = imageInfo?.seed;
+
+							if (!targetSeed) return;
+
+							setSeed(targetSeed);
+						}}
+					/>
 				</View>
 
 				<View>
@@ -50,7 +68,8 @@ const AdvancedSection = () => {
 					)}
 				</View>
 				<Text style={styles.paramHint}>
-					-1 = случайное значение, фиксированный seed воспроизводит результат
+					Пустое поле = случайное значение. Фиксированный seed = один и тот же
+					результат если другие настройки не менялись.
 				</Text>
 			</View>
 
