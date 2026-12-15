@@ -5,12 +5,12 @@ const COLORS = {
 	surfaceLight: "#242424",
 	surfaceLighter: "#333",
 
-	// 🧡 Accent (оранжевый)
+	// 🧡 Accent
 	primary: "#FF7A00",
 	primaryHover: "#FF8F1F",
 	primaryActive: "#E66E00",
 
-	// 🔥 Secondary accent (теплый)
+	// 🔥 Secondary accent
 	secondary: "#FFB347",
 	accentSoft: "#FF9E3D",
 
@@ -21,7 +21,8 @@ const COLORS = {
 
 	// ⚠️ Status
 	success: "#4CAF50",
-	error: "#FF4D4F",
+	error: "#ff4d4f",
+	errorOpacity: "rgba(255, 77, 80, 0.6)",
 	warning: "#FFB020",
 
 	// 🧊 Borders / UI
@@ -32,7 +33,7 @@ const COLORS = {
 	overlayOpacity: "rgba(0,0,0,0.6)",
 	overlay: "#000000",
 
-	// ✨ Special (под твой проект)
+	// ✨ Special
 	glow: "rgba(255,122,0,0.25)",
 };
 

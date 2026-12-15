@@ -2,7 +2,7 @@ import { IModelPreset } from "@/types/model-presets";
 import extractVaeName from "@/utils/extract-vae-name";
 
 const buildAdetailerConfig = (modelPreset: IModelPreset) => ({
-	ADetailer: {
+	adetailer: {
 		args: [
 			true,
 			{

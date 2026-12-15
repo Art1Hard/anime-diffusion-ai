@@ -1,4 +1,4 @@
-import sdApi from "@/api/interceptors";
+import sdApi from "@/api/sd-api";
 import { ILoraItem } from "@/types/lora";
 
 export const fetchLoras = async (): Promise<ILoraItem[]> => {

@@ -1,4 +1,4 @@
-import sdApi from "@/api/interceptors";
+import sdApi from "@/api/sd-api";
 import { ILoraItem, IParsedLora } from "@/types/lora";
 
 // origin сервера без хвоста /sdapi/v1 — по нему живёт gradio-роут /file=

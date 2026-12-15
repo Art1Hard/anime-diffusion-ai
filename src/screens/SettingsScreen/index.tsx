@@ -5,6 +5,7 @@ import RatingSection from "./components/RatingSection";
 import AdvancedSection from "./components/AdvancedSection";
 import ScreenContainer from "@/components/ui/ScreenContainer";
 import OrientationSection from "./components/OrientationSection";
+import DanbooruImporterSection from "@/screens/SettingsScreen/components/DanbooruImporterSection";
 
 const SettingsScreen = () => {
 	return (
@@ -13,6 +14,7 @@ const SettingsScreen = () => {
 				<ModelSelection />
 				<RatingSection />
 				<AdvancedSection />
+				<DanbooruImporterSection />
 				<OrientationSection />
 			</ScreenContainer>
 		</ScrollView>

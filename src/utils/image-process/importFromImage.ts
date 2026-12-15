@@ -2,7 +2,7 @@ import * as ImagePicker from "expo-image-picker";
 import { MODEL_DEFAULT_PRESETS } from "@/constants/model-presets";
 import { removeRatingTags } from "@/utils/rating";
 import { ToastAndroid } from "react-native";
-import sdApi from "@/api/interceptors";
+import sdApi from "@/api/sd-api";
 
 export type ParsedLora = {
 	alias: string;

@@ -1,5 +1,5 @@
 import { generateImage } from "@/api/generate";
-import sdApi from "@/api/interceptors";
+import sdApi from "@/api/sd-api";
 import { MODEL_DEFAULT_PRESETS } from "@/constants/model-presets";
 import {
 	IImageInfo,
