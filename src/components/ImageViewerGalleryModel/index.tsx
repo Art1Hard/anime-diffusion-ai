@@ -10,14 +10,17 @@ import { useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 
 const ImageViewerModel = () => {
-	const { index } = useLocalSearchParams();
+	const { imageId, index } = useLocalSearchParams<{ imageId?: string; index?: string }>();
 	const router = useRouter();
-	const initialIndex = Number(index ?? 0);
-	const [currentIndex, setCurrentIndex] = useState(initialIndex);
+	const [swipedIndex, setSwipedIndex] = useState<number>();
 
 	const { progress, hideDetails, toggleDetails } = useImageViewerModel();
 
 	const images = useGalleryStore((s) => s.images);
+	const initialIndex = imageId === undefined
+		? Number(index ?? 0)
+		: images.findIndex((image) => image.id === Number(imageId));
+	const currentIndex = swipedIndex ?? initialIndex;
 
 	const imageUrls = images.map(({ uri }) => ({
 		url: uri,
@@ -41,7 +44,7 @@ const ImageViewerModel = () => {
 				onSwipeDown={hideDetails}
 				onChange={(index) => {
 					if (index != null) {
-						setCurrentIndex(index);
+						setSwipedIndex(index);
 					}
 				}}
 				renderHeader={() => <Header progress={progress} image={currentImage} />}

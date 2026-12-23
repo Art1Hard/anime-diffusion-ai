@@ -8,16 +8,14 @@ import COLORS from "@/constants/colors";
 
 interface GalleryItemProps {
 	item: IImageItem;
-	index: number;
 	isSelected: boolean;
 	selectionMode: boolean;
-	onPress: (item: IImageItem, index: number) => void;
+	onPress: (item: IImageItem) => void;
 	onLongPress: (item: IImageItem) => void;
 }
 
 const GalleryItem = ({
 	item,
-	index,
 	isSelected,
 	selectionMode,
 	onPress,
@@ -25,7 +23,7 @@ const GalleryItem = ({
 }: GalleryItemProps) => {
 	return (
 		<Pressable
-			onPress={() => onPress(item, index)}
+			onPress={() => onPress(item)}
 			onLongPress={() => onLongPress(item)}
 			delayLongPress={250}>
 			<View>
