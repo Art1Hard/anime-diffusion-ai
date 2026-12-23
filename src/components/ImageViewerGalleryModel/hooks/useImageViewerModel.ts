@@ -13,12 +13,6 @@ const useImageViewerModel = () => {
 
 	useEffect(() => {
 		SystemBars.setHidden({ statusBar: !isDetails });
-
-		return () => SystemBars.setHidden(false);
-	}, [isDetails]);
-
-	useEffect(() => {
-		SystemBars.setHidden({ statusBar: !isDetails });
 		progress.value = withTiming(isDetails ? 1 : 0, {
 			duration: 200,
 			easing: Easing.inOut(Easing.ease),

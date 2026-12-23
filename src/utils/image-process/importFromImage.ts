@@ -63,8 +63,6 @@ const importFromImage = async () => {
 
 		ToastAndroid.show("Imported successfully ✅", ToastAndroid.SHORT);
 
-		console.log(model?.params.basePrompt);
-		console.log(model?.name);
 
 		const resultParse = parseLoras(prompt);
 

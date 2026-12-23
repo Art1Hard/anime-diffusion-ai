@@ -184,10 +184,8 @@ export const useGenerationStore = create<GenerationStore>((set, get) => ({
 			stopPolling();
 
 			const path = await convertBase64ToFile(data.images[0]);
-			console.log(path);
 			const imageInfo = JSON.parse(data.info);
 
-			console.log(JSON.stringify(imageInfo, null, 2));
 
 			set({
 				image: path,

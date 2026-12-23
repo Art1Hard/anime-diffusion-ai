@@ -6,7 +6,7 @@ import {
 	useBottomSheetTimingConfigs,
 } from "@gorhom/bottom-sheet";
 import { ReactNode, useEffect, useRef } from "react";
-import { BackHandler, StyleSheet, View } from "react-native";
+import { BackHandler, StyleSheet } from "react-native";
 import { Easing } from "react-native-reanimated";
 
 interface CustomBottomSheetModalProps {

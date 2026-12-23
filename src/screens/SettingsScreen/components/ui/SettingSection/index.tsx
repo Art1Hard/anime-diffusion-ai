@@ -1,4 +1,3 @@
-import ScreenContainer from "@/components/ui/ScreenContainer";
 import { StyleProp, Text, View, ViewStyle } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import COLORS from "@/constants/colors";

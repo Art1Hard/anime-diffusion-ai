@@ -1,6 +1,5 @@
-import { Switch, Text, View } from "react-native";
+import { View } from "react-native";
 import SettingSection from "../ui/SettingSection";
-import COLORS from "@/constants/colors";
 import { useGenerationSettingsStore } from "@/store";
 import styles from "./styles";
 import { Rating } from "@/utils/rating";

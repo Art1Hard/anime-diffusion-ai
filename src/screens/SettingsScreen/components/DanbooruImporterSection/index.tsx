@@ -1,6 +1,5 @@
 import { useState } from "react";
-import { View, Text, TextInput, Pressable } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+import { View, Text } from "react-native";
 import { useDanbooruServiceStore } from "@/store/danbooru-service.store";
 import formatDanbooruTags from "@/utils/danbooru/format-danbooru-tags";
 import styles from "./styles";
