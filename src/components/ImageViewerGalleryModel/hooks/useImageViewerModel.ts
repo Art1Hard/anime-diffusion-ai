@@ -1,12 +1,9 @@
-import { useGenerationStore } from "@/store";
 import { useEffect, useState } from "react";
 import { SystemBars } from "react-native-edge-to-edge";
 import { Easing, useSharedValue, withTiming } from "react-native-reanimated";
 
 const useImageViewerModel = () => {
 	const [isDetails, setIsDetails] = useState(true);
-	const image = useGenerationStore((gs) => gs.image);
-	const lastImageParams = useGenerationStore((gs) => gs.lastImageParams);
 
 	const progress = useSharedValue(1);
 
@@ -30,8 +27,6 @@ const useImageViewerModel = () => {
 	}, [isDetails]);
 
 	return {
-		image,
-		lastImageParams,
 		progress,
 		isDetails,
 		showDetails,

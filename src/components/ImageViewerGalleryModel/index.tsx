@@ -15,8 +15,7 @@ const ImageViewerModel = () => {
 	const initialIndex = Number(index ?? 0);
 	const [currentIndex, setCurrentIndex] = useState(initialIndex);
 
-	const { lastImageParams, progress, hideDetails, toggleDetails } =
-		useImageViewerModel();
+	const { progress, hideDetails, toggleDetails } = useImageViewerModel();
 
 	const images = useGalleryStore((s) => s.images);
 
@@ -24,7 +23,8 @@ const ImageViewerModel = () => {
 		url: uri,
 	}));
 
-	if (!images) {
+	const currentImage = images[currentIndex];
+	if (!currentImage) {
 		return null;
 	}
 
@@ -44,12 +44,8 @@ const ImageViewerModel = () => {
 						setCurrentIndex(index);
 					}
 				}}
-				renderHeader={() => (
-					<Header progress={progress} lastImageParams={lastImageParams} />
-				)}
-				renderFooter={() => (
-					<Footer image={images[currentIndex]} progress={progress} />
-				)}
+				renderHeader={() => <Header progress={progress} image={currentImage} />}
+				renderFooter={() => <Footer progress={progress} image={currentImage} />}
 				renderImage={(props) => <Image {...props} />}
 				maxOverflow={200}
 				renderIndicator={() => <></>}

@@ -1,5 +1,5 @@
 import COLORS from "@/constants/colors";
-import { ITxt2ImgPayload } from "@/types/model-presets";
+import type { IImageItem } from "@/types/model-presets";
 import { ScrollView, Text, ViewProps } from "react-native";
 import Animated, {
 	SharedValue,
@@ -11,12 +11,12 @@ import StyledText from "@/components/ui/StyledText";
 
 interface HeaderProps extends ViewProps {
 	progress: SharedValue<number>;
-	lastImageParams: ITxt2ImgPayload | null;
+	image: IImageItem;
 }
 
 const Header = ({
 	progress,
-	lastImageParams,
+	image,
 	style,
 	...props
 }: HeaderProps) => {
@@ -24,27 +24,27 @@ const Header = ({
 		opacity: progress.value,
 		transform: [{ translateY: (1 - progress.value) * -80 }],
 	}));
+	const fields = [
+		{ label: "Prompt", value: image.prompt?.trim() || "Not set" },
+		{ label: "Negative prompt", value: image.negativePrompt?.trim() || "Not set" },
+		{ label: "Seed", value: image.seed ?? "Not set" },
+	];
 
 	return (
 		<Animated.View style={[styles.root, headerStyle, style]} {...props}>
 			<SafeAreaView edges={["top"]} style={styles.container}>
 				<ScrollView nestedScrollEnabled contentContainerStyle={styles.scroll}>
 					<StyledText variant="subtitle" style={{ marginBottom: 10 }}>
-						Параметры генерации
+						Generation parameters
 					</StyledText>
-					{lastImageParams &&
-						Object.entries(lastImageParams).map(([key, value]) => (
-							<StyledText variant="micro" key={key} style={{ marginBottom: 5 }}>
-								<Text
-									style={{
-										color: COLORS.primary,
-										fontWeight: "700",
-									}}>
-									{key}:{" "}
-								</Text>
-								{String(value)}
-							</StyledText>
-						))}
+					{fields.map(({ label, value }) => (
+						<StyledText variant="micro" key={label} style={{ marginBottom: 5 }}>
+							<Text style={{ color: COLORS.primary, fontWeight: "700" }}>
+								{label}:{" "}
+							</Text>
+							{value}
+						</StyledText>
+					))}
 				</ScrollView>
 			</SafeAreaView>
 		</Animated.View>
