@@ -24,7 +24,7 @@ export default function DanbooruImporterSection() {
 				<StyledTextInput
 					value={url}
 					onChangeText={setUrl}
-					placeholder="paste here post link..."
+					placeholder="https://danbooru.domnmai.us..."
 					style={errorMassage && styles.errorInput}
 				/>
 
