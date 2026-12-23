@@ -15,13 +15,13 @@ type LoraStore = {
 
 	addLora: (
 		lora: IParsedLora,
-		settings: { enableTriggerWords?: boolean; weight?: number },
+		settings: { enableTriggerWords?: boolean | ReadonlySet<string>; weight?: number },
 	) => void;
 
 	clearActiveLoras: () => void;
 
 	removeLoraByPath: (path: string) => void;
-	findLoraByAlias: (alias: string) => IParsedLora | null;
+	findLoraByNameOrAlias: (name: string) => IParsedLora | null;
 
 	updateLoraWeight: (path: string, weight: number) => void;
 	toggleTriggerWord: (path: string, index: number) => void;
@@ -80,10 +80,12 @@ export const useLoraStore = create<LoraStore>((set, get) => ({
 					...state.activeLoras,
 					{
 						lora,
-						weight: weight || lora.defaultWeight || 1,
+					weight: weight ?? (lora.defaultWeight || 1),
 						triggerWords: lora.triggerWords.map((word) => ({
 							word,
-							enabled: enableTriggerWords,
+							enabled: typeof enableTriggerWords === "boolean"
+								? enableTriggerWords
+								: enableTriggerWords.has(word),
 						})),
 					},
 				],
@@ -103,9 +105,11 @@ export const useLoraStore = create<LoraStore>((set, get) => ({
 		set({ activeLoras: filteredLoras });
 	},
 
-	findLoraByAlias: (alias) => {
-		const findedLora = get().loras.find((lora) => lora.alias === alias);
-		return findedLora || null;
+	findLoraByNameOrAlias: (name) => {
+		const { loras } = get();
+		return loras.find((lora) => lora.name === name)
+			?? loras.find((lora) => lora.alias === name)
+			?? null;
 	},
 
 	updateLoraWeight: (path, weight) => {

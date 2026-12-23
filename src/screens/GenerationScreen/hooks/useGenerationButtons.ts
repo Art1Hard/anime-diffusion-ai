@@ -4,6 +4,7 @@ import {
 	useLoraStore,
 } from "@/store";
 import importFromImage from "@/utils/image-process/importFromImage";
+import extractLoraTriggerWords from "@/utils/lora/extractLoraTriggerWords";
 import { useEffect, useState } from "react";
 
 const useGenerationButtons = ({ isLoading }: { isLoading: boolean }) => {
@@ -16,11 +17,9 @@ const useGenerationButtons = ({ isLoading }: { isLoading: boolean }) => {
 		(gs) => gs.setSelectedModelPath,
 	);
 
-	const loras = useLoraStore((s) => s.loras);
-	const activeLoras = useLoraStore((s) => s.activeLoras);
 	const clearActiveLoras = useLoraStore((s) => s.clearActiveLoras);
 	const fetchLoras = useLoraStore((s) => s.fetchLoras);
-	const findLoraByAlias = useLoraStore((s) => s.findLoraByAlias);
+	const findLoraByNameOrAlias = useLoraStore((s) => s.findLoraByNameOrAlias);
 	const addLora = useLoraStore((s) => s.addLora);
 
 	const generate = useGenerationStore((gs) => gs.generate);
@@ -47,28 +46,24 @@ const useGenerationButtons = ({ isLoading }: { isLoading: boolean }) => {
 
 	const onImport = async () => {
 		const result = await importFromImage();
-		if (result) {
-			if (activeLoras.length) clearActiveLoras();
-			setPrompt(result.prompt);
-			setNegativePrompt(result.negativePrompt);
-			setSeed(result.seed);
-			if (result.model) setSelectedModelPath(result.model.path);
+		if (!result) return;
+		if (result.loras.length) await fetchLoras();
 
-			if (!result.loras.length) return;
+		const importedLoras = result.loras.flatMap(({ alias, weight }) => {
+			const lora = findLoraByNameOrAlias(alias);
+			return lora ? [{ lora, weight }] : [];
+		});
+		const { prompt, loras } = extractLoraTriggerWords(result.prompt, importedLoras);
 
-			if (!loras.length) await fetchLoras();
+		clearActiveLoras();
+		setPrompt(prompt);
+		setNegativePrompt(result.negativePrompt);
+		setSeed(result.seed);
+		if (result.model) setSelectedModelPath(result.model.path);
 
-			result.loras.forEach(({ alias, weight }) => {
-				const lora = findLoraByAlias(alias);
-
-				if (lora) {
-					addLora(lora, {
-						enableTriggerWords: false,
-						weight,
-					});
-				}
-			});
-		}
+		loras.forEach(({ lora, weight, enabledTriggerWords }) => {
+			addLora(lora, { weight, enableTriggerWords: enabledTriggerWords });
+		});
 	};
 
 	return { isInterrupting, onGenerate, onImport };
