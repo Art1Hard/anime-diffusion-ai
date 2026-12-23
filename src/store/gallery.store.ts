@@ -5,8 +5,9 @@ import { images as imagesTable } from "@/database/schema";
 import { desc, eq } from "drizzle-orm";
 import * as FileSystem from "expo-file-system";
 import { IImageItem } from "@/types/model-presets";
-import { Alert } from "react-native";
 import { saveImageToGallery } from "@/utils/image-process";
+
+export type BatchSaveResult = { saved: number; failed: number };
 
 type GalleryStore = {
 	images: IImageItem[];
@@ -32,7 +33,7 @@ type GalleryStore = {
 	enableSelectionMode: () => void;
 	disableSelectionMode: () => void;
 
-	saveImages: (ids: Set<number>) => Promise<void>;
+	saveImages: (ids: Set<number>) => Promise<BatchSaveResult | undefined>;
 
 	triggerScrollToTop: () => void;
 };
@@ -126,9 +127,7 @@ export const useGalleryStore = create<GalleryStore>((set, get) => ({
 		set({ enabledSelectionMode: false, selectedImageIds: new Set() }),
 
 	saveImages: async (ids) => {
-		console.log(ids.size);
 		const selectedImages = get().images.filter((img) => ids.has(img.id));
-		console.log(selectedImages.length);
 
 		if (selectedImages.length === 0) return;
 
@@ -142,14 +141,7 @@ export const useGalleryStore = create<GalleryStore>((set, get) => ({
 			else failed++;
 		}
 
-		// Результат
-		if (failed === 0) {
-			Alert.alert("Готово", `Сохранено ${saved} изображений`);
-		} else {
-			Alert.alert("Частично сохранено", `Успешно: ${saved}, Ошибок: ${failed}`);
-		}
-
-		get().disableSelectionMode();
+		return { saved, failed };
 	},
 
 	triggerScrollToTop: () =>

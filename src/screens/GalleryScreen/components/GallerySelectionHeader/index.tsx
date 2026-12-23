@@ -4,15 +4,23 @@ import StyledText from "@/components/ui/StyledText";
 import { Ionicons } from "@expo/vector-icons";
 import COLORS from "@/constants/colors";
 import { useSectionHeader } from "@/screens/GalleryScreen/hooks";
+import GallerySaveResultModal from "../GallerySaveResultModal";
 
 const GallerySelectionHeader = () => {
 	const {
+		saving,
+		saveResult,
+		closeSaveResult,
 		enabledSelectionMode,
 		selectedImageIds,
 		handleCancel,
 		handleSave,
 		handleDelete,
 	} = useSectionHeader();
+
+	if (saveResult) {
+		return <GallerySaveResultModal result={saveResult} onClose={closeSaveResult} />;
+	}
 
 	if (!enabledSelectionMode) return null;
 
@@ -25,7 +33,7 @@ const GallerySelectionHeader = () => {
 				{selectedImageIds.size} selected
 			</StyledText>
 			<View style={{ flexDirection: "row", gap: 20 }}>
-				<Pressable onPress={handleSave}>
+				<Pressable onPress={handleSave} disabled={saving}>
 					<Ionicons
 						name="download-outline"
 						size={22}
