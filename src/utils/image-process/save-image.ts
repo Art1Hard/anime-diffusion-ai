@@ -1,4 +1,4 @@
-import { Alert, ToastAndroid } from "react-native";
+import { Alert, Platform, ToastAndroid } from "react-native";
 import * as MediaLibrary from "expo-media-library";
 import requestLibraryPermissionAsync from "@/utils/request-library-permission";
 
@@ -9,13 +9,17 @@ const saveImage = async (fileUri: string | null) => {
 	}
 
 	try {
-		const hasPermission = await requestLibraryPermissionAsync();
-		if (!hasPermission) {
-			Alert.alert(
-				"Нужно разрешение",
-				"Разрешите доступ к медиатеке для сохранения",
-			);
-			return false;
+		const canSaveWithoutPermission =
+			Platform.OS === "android" && Platform.Version >= 33;
+		if (!canSaveWithoutPermission) {
+			const hasPermission = await requestLibraryPermissionAsync();
+			if (!hasPermission) {
+				Alert.alert(
+					"Нужно разрешение",
+					"Разрешите доступ к медиатеке для сохранения",
+				);
+				return false;
+			}
 		}
 
 		await MediaLibrary.createAssetAsync(fileUri);

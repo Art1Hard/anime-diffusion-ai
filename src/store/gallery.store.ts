@@ -5,7 +5,6 @@ import { images as imagesTable } from "@/database/schema";
 import { desc, eq } from "drizzle-orm";
 import * as FileSystem from "expo-file-system";
 import { IImageItem } from "@/types/model-presets";
-import requestLibraryPermissionAsync from "@/utils/request-library-permission";
 import { Alert } from "react-native";
 import { saveImageToGallery } from "@/utils/image-process";
 
@@ -128,11 +127,6 @@ export const useGalleryStore = create<GalleryStore>((set, get) => ({
 
 	saveImages: async (ids) => {
 		console.log(ids.size);
-		const hasPermission = await requestLibraryPermissionAsync();
-		if (!hasPermission) {
-			return;
-		}
-
 		const selectedImages = get().images.filter((img) => ids.has(img.id));
 		console.log(selectedImages.length);
 
