@@ -2,7 +2,7 @@ import { Alert, Platform, ToastAndroid } from "react-native";
 import * as MediaLibrary from "expo-media-library";
 import requestLibraryPermissionAsync from "@/utils/request-library-permission";
 
-const saveImage = async (fileUri: string | null) => {
+const saveImage = async (fileUri: string | null, showSuccessToast = true) => {
 	if (!fileUri) {
 		ToastAndroid.show("Not found image for save", ToastAndroid.SHORT);
 		return false;
@@ -24,7 +24,9 @@ const saveImage = async (fileUri: string | null) => {
 
 		await MediaLibrary.createAssetAsync(fileUri);
 
-		// ToastAndroid.show("Saved to gallery ✅", ToastAndroid.SHORT);
+		if (showSuccessToast && Platform.OS === "android") {
+			ToastAndroid.show("Image saved to gallery", ToastAndroid.SHORT);
+		}
 		return true;
 	} catch (error) {
 		console.error("Save error:", error);

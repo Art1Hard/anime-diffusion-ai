@@ -137,7 +137,7 @@ export const useGalleryStore = create<GalleryStore>((set, get) => ({
 
 		// Сохраняем последовательно (параллельно может глючить на iOS)
 		for (const image of selectedImages) {
-			const success = await saveImageToGallery(image.uri);
+			const success = await saveImageToGallery(image.uri, false);
 			if (success) saved++;
 			else failed++;
 		}
