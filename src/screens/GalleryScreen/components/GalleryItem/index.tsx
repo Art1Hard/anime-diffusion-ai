@@ -29,7 +29,9 @@ const GalleryItem = ({
 			<View>
 				<Image
 					source={{ uri: item.uri }}
-					cachePolicy="memory-disk"
+					cachePolicy="disk"
+					allowDownscaling
+					decodeFormat="rgb"
 					contentFit="cover"
 					style={[styles.image, isSelected && styles.imageSelected]}
 				/>

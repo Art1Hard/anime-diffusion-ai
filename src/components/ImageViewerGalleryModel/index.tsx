@@ -49,7 +49,13 @@ const ImageViewerModel = () => {
 				}}
 				renderHeader={() => <Header progress={progress} image={currentImage} />}
 				renderFooter={() => <Footer progress={progress} image={currentImage} />}
-				renderImage={(props) => <Image {...props} />}
+				renderImage={(props) => (
+					<Image
+						{...props}
+						cachePolicy="disk"
+						allowDownscaling={props.source?.uri !== currentImage.uri}
+					/>
+				)}
 				maxOverflow={200}
 				renderIndicator={() => <></>}
 				saveToLocalByLongPress={false}
