@@ -1,6 +1,7 @@
 import { Pressable, View } from "react-native";
 import styles from "./styles";
 import StyledText from "@/components/ui/StyledText";
+import GalleryDeleteModal from "@/components/GalleryDeleteModal";
 import { Ionicons } from "@expo/vector-icons";
 import COLORS from "@/constants/colors";
 import { useSectionHeader } from "@/screens/GalleryScreen/hooks";
@@ -15,6 +16,9 @@ const GallerySelectionHeader = () => {
 		selectedImageIds,
 		handleCancel,
 		handleSave,
+		imageIdsToDelete,
+		openDeleteModal,
+		closeDeleteModal,
 		handleDelete,
 	} = useSectionHeader();
 
@@ -40,10 +44,21 @@ const GallerySelectionHeader = () => {
 						color={COLORS.textPrimary}
 					/>
 				</Pressable>
-				<Pressable onPress={handleDelete}>
+				<Pressable
+					onPress={openDeleteModal}
+					disabled={saving}
+					accessibilityRole="button"
+					accessibilityLabel="Delete selected images">
 					<Ionicons name="trash-outline" size={22} color="red" />
 				</Pressable>
 			</View>
+			{imageIdsToDelete && (
+				<GalleryDeleteModal
+					count={imageIdsToDelete.size}
+					onCancel={closeDeleteModal}
+					onDelete={handleDelete}
+				/>
+			)}
 		</View>
 	);
 };

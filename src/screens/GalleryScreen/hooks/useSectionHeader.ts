@@ -6,6 +6,7 @@ import { BackHandler } from "react-native";
 const useSectionHeader = () => {
 	const [saving, setSaving] = useState(false);
 	const [saveResult, setSaveResult] = useState<BatchSaveResult>();
+	const [imageIdsToDelete, setImageIdsToDelete] = useState<Set<number>>();
 	const selectedImageIds = useGalleryStore((s) => s.selectedImageIds);
 	const enabledSelectionMode = useGalleryStore((s) => s.enabledSelectionMode);
 
@@ -14,10 +15,15 @@ const useSectionHeader = () => {
 
 	const disableSelectionMode = useGalleryStore((s) => s.disableSelectionMode);
 
-	const handleDelete = useCallback(() => {
-		removeImages(selectedImageIds);
+	const openDeleteModal = () => setImageIdsToDelete(new Set(selectedImageIds));
+	const closeDeleteModal = () => setImageIdsToDelete(undefined);
+
+	const handleDelete = async () => {
+		if (!imageIdsToDelete) return;
+		await removeImages(imageIdsToDelete);
+		closeDeleteModal();
 		disableSelectionMode();
-	}, [selectedImageIds, removeImages, disableSelectionMode]);
+	};
 
 	const handleSave = useCallback(async () => {
 		if (saving) return;
@@ -60,6 +66,9 @@ const useSectionHeader = () => {
 		selectedImageIds,
 		handleCancel,
 		handleSave,
+		imageIdsToDelete,
+		openDeleteModal,
+		closeDeleteModal,
 		handleDelete,
 	};
 };

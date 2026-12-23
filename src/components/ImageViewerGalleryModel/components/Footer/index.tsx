@@ -1,7 +1,9 @@
 import StyledButton from "@/components/ui/StyledButton";
+import GalleryDeleteModal from "@/components/GalleryDeleteModal";
 import { useGalleryStore } from "@/store";
 import { IImageItem } from "@/types/model-presets";
 import { useRouter } from "expo-router";
+import { useState } from "react";
 import { ViewProps } from "react-native";
 import { SystemBars } from "react-native-edge-to-edge";
 import Animated, {
@@ -19,8 +21,10 @@ interface FooterProps extends ViewProps {
 
 const Footer = ({ progress, image, style, ...props }: FooterProps) => {
 	const router = useRouter();
+	const [imageIdToDelete, setImageIdToDelete] = useState<number>();
 
 	const removeImg = useGalleryStore((gs) => gs.removeImage);
+	const closeDeleteModal = () => setImageIdToDelete(undefined);
 
 	const footerStyle = useAnimatedStyle(() => ({
 		opacity: progress.value,
@@ -36,11 +40,9 @@ const Footer = ({ progress, image, style, ...props }: FooterProps) => {
 				<StyledButton
 					variant="error"
 					icon={{ name: "trash", size: 20 }}
-					onPress={() => {
-						SystemBars.setHidden(false);
-						removeImg(image.id);
-						router.back();
-					}}
+					accessibilityRole="button"
+					accessibilityLabel="Delete image"
+					onPress={() => setImageIdToDelete(image.id)}
 					style={styles.deleteBtn}
 				/>
 
@@ -52,6 +54,18 @@ const Footer = ({ progress, image, style, ...props }: FooterProps) => {
 					style={styles.saveBtn}
 				/>
 			</SafeAreaView>
+			{imageIdToDelete !== undefined && (
+				<GalleryDeleteModal
+					count={1}
+					onCancel={closeDeleteModal}
+					onDelete={async () => {
+						await removeImg(imageIdToDelete);
+						closeDeleteModal();
+						SystemBars.setHidden(false);
+						router.back();
+					}}
+				/>
+			)}
 		</Animated.View>
 	);
 };
