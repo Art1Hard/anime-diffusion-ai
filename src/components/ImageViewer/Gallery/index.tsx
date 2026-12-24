@@ -1,4 +1,5 @@
-import ZoomViewerImage from "@/components/ZoomViewerImage";
+import ZoomViewerImage from "../ZoomViewerImage";
+import ViewerOverlay from "../Overlay";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useCallback, useState } from "react";
 import { View } from "react-native";
@@ -19,7 +20,7 @@ const ImageViewerModel = () => {
 	const [swipedIndex, setSwipedIndex] = useState<number>();
 	const closing = useSharedValue(false);
 
-	const { progress, hideDetails, toggleDetails } = useImageViewerModel();
+	const { progress, isDetails, hideDetails, toggleDetails } = useImageViewerModel();
 
 	const images = useGalleryStore((s) => s.images);
 	const initialIndex = imageId === undefined
@@ -67,10 +68,14 @@ const ImageViewerModel = () => {
 				onTap={toggleDetails}
 				renderItem={renderImage}
 			/>
-			<Header progress={progress} image={currentImage} />
-			<View style={styles.footer} pointerEvents="box-none">
-				<Footer progress={progress} image={currentImage} />
-			</View>
+			<ViewerOverlay
+				progress={progress}
+				visible={isDetails}
+				counter={`${currentIndex + 1} / ${images.length}`}
+				details={<Header image={currentImage} />}
+				onClose={close}>
+				<Footer image={currentImage} />
+			</ViewerOverlay>
 		</View>
 	);
 };

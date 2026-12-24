@@ -7,6 +7,7 @@ import { ComponentProps } from "react";
 
 interface StyledButtonProps extends Omit<PressableProps, "children"> {
 	title?: string;
+	textColor?: string;
 	variant?: ButtonVariant;
 	icon?: {
 		name: ComponentProps<typeof Ionicons>["name"];
@@ -28,6 +29,7 @@ type ButtonVariant = keyof typeof variantStyles;
 
 const StyledButton = ({
 	title,
+	textColor,
 	icon,
 	variant = "default",
 	style,
@@ -46,7 +48,7 @@ const StyledButton = ({
 			{...props}>
 			<>
 				{title && (
-					<StyledText variant="button" style={[styles.text]}>
+					<StyledText variant="button" style={[styles.text, textColor && { color: textColor }]}>
 						{title}
 					</StyledText>
 				)}

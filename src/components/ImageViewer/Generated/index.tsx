@@ -1,4 +1,5 @@
-import ZoomViewerImage from "@/components/ZoomViewerImage";
+import ZoomViewerImage from "../ZoomViewerImage";
+import ViewerOverlay from "../Overlay";
 import { useRouter } from "expo-router";
 import { useCallback } from "react";
 import { View } from "react-native";
@@ -15,7 +16,7 @@ const ImageViewerModel = () => {
 	const router = useRouter();
 	const closing = useSharedValue(false);
 
-	const { image, lastImageParams, progress, hideDetails, toggleDetails } =
+	const { image, lastImageParams, progress, isDetails, hideDetails, toggleDetails } =
 		useImageViewerModel();
 
 	const close = useCallback(() => {
@@ -46,10 +47,13 @@ const ImageViewerModel = () => {
 				onTap={toggleDetails}
 				renderItem={renderImage}
 			/>
-			<Header progress={progress} lastImageParams={lastImageParams} />
-			<View style={styles.footer} pointerEvents="box-none">
-				<Footer progress={progress} lastImageParams={lastImageParams} />
-			</View>
+			<ViewerOverlay
+				progress={progress}
+				visible={isDetails}
+				details={<Header lastImageParams={lastImageParams} />}
+				onClose={close}>
+				<Footer lastImageParams={lastImageParams} />
+			</ViewerOverlay>
 		</View>
 	);
 };

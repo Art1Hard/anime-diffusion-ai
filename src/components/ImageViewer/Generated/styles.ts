@@ -6,12 +6,6 @@ const styles = StyleSheet.create({
 		flex: 1,
 		backgroundColor: COLORS.overlay,
 	},
-	footer: {
-		position: "absolute",
-		bottom: 0,
-		left: 0,
-		right: 0,
-	},
 });
 
 export default styles;
