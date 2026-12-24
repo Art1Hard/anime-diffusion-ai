@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "main": "expo-router/entry",
   "scripts": {
+    "postinstall": "patch-package",
     "start": "expo start",
     "build:preview": "eas build -p android --profile preview --local",
     "android": "expo run:android",
@@ -38,6 +39,7 @@
     "react-native-reanimated": "~3.16.1",
     "react-native-safe-area-context": "4.12.0",
     "react-native-screens": "~4.4.0",
+    "react-native-zoom-toolkit": "5.0.1",
     "snakecase-keys": "^9.0.2",
     "zustand": "^5.0.0"
   },
@@ -47,6 +49,7 @@
     "babel-plugin-module-resolver": "^5.0.3",
     "drizzle-kit": "^0.31.10",
     "expo-doctor": "^1.20.0",
+    "patch-package": "8.0.1",
     "typescript": "~5.9.2"
   },
   "private": true

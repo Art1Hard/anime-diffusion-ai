@@ -1,0 +1,52 @@
+diff --git a/node_modules/react-native-zoom-toolkit/src/components/gallery/GalleryGestureHandler.tsx b/node_modules/react-native-zoom-toolkit/src/components/gallery/GalleryGestureHandler.tsx
+index f04c32c..c276a98 100644
+--- a/node_modules/react-native-zoom-toolkit/src/components/gallery/GalleryGestureHandler.tsx
++++ b/node_modules/react-native-zoom-toolkit/src/components/gallery/GalleryGestureHandler.tsx
+@@ -33,7 +33,7 @@ import { type GalleryProps } from './types';
+ import { getScrollPosition } from '../../commons/utils/getScrollPosition';
+ 
+ const minScale = 1;
+-const config = { duration: 300, easing: Easing.linear };
++const config = { duration: 220, easing: Easing.out(Easing.cubic) };
+ 
+ type GalleryGestureHandlerProps = {
+   length: number;
+@@ -106,6 +106,7 @@ const GalleryGestureHandler = ({
+   const time = useSharedValue<number>(0);
+   const position = useVector(0, 0);
+   const gestureEnd = useSharedValue<number>(0);
++  const isSettlingPage = useSharedValue(false);
+   const isPullingVertical = useSharedValue<boolean>(false);
+   const pullReleased = useSharedValue<boolean>(false);
+ 
+@@ -162,7 +163,9 @@ const GalleryGestureHandler = ({
+     const velocity = vertical ? e.velocityY : e.velocityX;
+     const toScroll = snapPoint(scroll.value, velocity, [prev, current, next]);
+ 
++    isSettlingPage.value = true;
+     scroll.value = withTiming(toScroll, config, (finished) => {
++      isSettlingPage.value = false;
+       if (!finished) return;
+       if (toScroll !== current) {
+         activeIndex.value += toScroll === next ? 1 : -1;
+@@ -193,7 +196,9 @@ const GalleryGestureHandler = ({
+       gap,
+     });
+ 
++    isSettlingPage.value = true;
+     scroll.value = withTiming(newScrollPosition, config, (finished) => {
++      isSettlingPage.value = false;
+       if (!finished) return;
+ 
+       activeIndex.value = toIndex;
+@@ -291,6 +296,10 @@ const GalleryGestureHandler = ({
+     .maxPointers(1)
+     .minVelocity(100)
+     .enabled(gesturesEnabled && enablePanGestureByDoubleTap)
++    .onTouchesDown((_, state) => {
++      // A new pan would cancel the snap before activeIndex is updated.
++      if (isSettlingPage.value) state.fail();
++    })
+     .onStart((e) => {
+       cancelAnimation(translate.x);
+       cancelAnimation(translate.y);
