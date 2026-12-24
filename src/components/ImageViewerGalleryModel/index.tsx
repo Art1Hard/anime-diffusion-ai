@@ -1,9 +1,9 @@
-import { Image } from "expo-image";
+import ZoomViewerImage from "@/components/ZoomViewerImage";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useCallback, useState } from "react";
-import { View, useWindowDimensions } from "react-native";
+import { View } from "react-native";
 import { runOnJS, useSharedValue } from "react-native-reanimated";
-import { Gallery, fitContainer, stackTransition } from "react-native-zoom-toolkit";
+import { Gallery, stackTransition } from "react-native-zoom-toolkit";
 import styles from "./styles";
 import { Footer, Header } from "./components";
 import useImageViewerModel from "./hooks/useImageViewerModel";
@@ -12,28 +12,6 @@ import type { IImageItem } from "@/types/model-presets";
 
 const VERTICAL_SWIPE_THRESHOLD = 120;
 const imageKey = (image: IImageItem) => String(image.id);
-
-const GalleryImage = ({ uri, active }: { uri: string; active: boolean }) => {
-	const { width, height } = useWindowDimensions();
-	const [aspectRatio, setAspectRatio] = useState<number>();
-	const viewport = { width, height };
-	const size = aspectRatio ? fitContainer(aspectRatio, viewport) : viewport;
-
-	return (
-		<Image
-			source={{ uri }}
-			style={size}
-			contentFit="contain"
-			cachePolicy="disk"
-			allowDownscaling={!active}
-			onLoad={({ source }) => {
-				if (source.width > 0 && source.height > 0) {
-					setAspectRatio(source.width / source.height);
-				}
-			}}
-		/>
-	);
-};
 
 const ImageViewerModel = () => {
 	const { imageId, index } = useLocalSearchParams<{ imageId?: string; index?: string }>();
@@ -51,7 +29,7 @@ const ImageViewerModel = () => {
 
 	const renderImage = useCallback(
 		(image: IImageItem, index: number) => (
-			<GalleryImage uri={image.uri} active={index === currentIndex} />
+			<ZoomViewerImage uri={image.uri} allowDownscaling={index !== currentIndex} />
 		),
 		[currentIndex],
 	);
