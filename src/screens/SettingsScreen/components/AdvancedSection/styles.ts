@@ -47,6 +47,22 @@ const styles = StyleSheet.create({
 		display: "flex",
 		gap: 10,
 	},
+	featureOptions: {
+		borderTopWidth: 1,
+		borderTopColor: COLORS.border,
+		marginTop: 12,
+		paddingTop: 12,
+		gap: 12,
+	},
+	featureField: {
+		gap: 5,
+	},
+	featureHint: {
+		color: COLORS.textSecondary,
+	},
+	featureError: {
+		color: COLORS.error,
+	},
 });
 
 export default styles;

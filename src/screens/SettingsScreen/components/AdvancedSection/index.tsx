@@ -6,8 +6,11 @@ import { Ionicons } from "@expo/vector-icons";
 import styles from "./styles";
 import COLORS from "@/constants/colors";
 import { useGenerationSettingsStore, useGenerationStore } from "@/store";
-import ToggleCard from "../ui/ToggleCard";
 import StyledButton from "@/components/ui/StyledButton";
+import { MODEL_DEFAULT_PRESETS } from "@/constants/model-presets";
+import { getAdetailerDefaults } from "@/constants/adetailer.config";
+import { getHiresDefaults } from "@/constants/advanced-generation";
+import AdvancedFeatureCard from "./AdvancedFeatureCard";
 
 const AdvancedSection = () => {
 	const seed = useGenerationSettingsStore((gs) => gs.seed);
@@ -22,6 +25,9 @@ const AdvancedSection = () => {
 
 	const isHires = useGenerationSettingsStore((gs) => gs.isHires);
 	const toggleHires = useGenerationSettingsStore((gs) => gs.toggleHires);
+	const selectedModelPath = useGenerationSettingsStore((gs) => gs.selectedModelPath);
+	const model = MODEL_DEFAULT_PRESETS.find((preset) => preset.path === selectedModelPath)
+		?? MODEL_DEFAULT_PRESETS[0];
 
 	return (
 		<SettingSection iconName="options-outline" title="Advanced">
@@ -74,18 +80,24 @@ const AdvancedSection = () => {
 			</View>
 
 			<View style={styles.cardContainer}>
-				<ToggleCard
+				<AdvancedFeatureCard
+					group="adetailer"
+					modelPath={model.path}
 					title="ADetailer"
-					desc="If it's enabled, correcting face of&nbsp;character(s)"
-					switchValue={isDetailedFace}
-					switchOnValueChange={toggleDetailedFace}
+					description="Refine detected faces"
+					enabled={isDetailedFace}
+					onToggle={toggleDetailedFace}
+					defaults={getAdetailerDefaults(model)}
 				/>
 
-				<ToggleCard
-					title="Hires-fix"
-					desc="If it's enabled, improving resolution of&nbsp;image"
-					switchValue={isHires}
-					switchOnValueChange={toggleHires}
+				<AdvancedFeatureCard
+					group="hires"
+					modelPath={model.path}
+					title="Hires fix"
+					description="Upscale with a second pass"
+					enabled={isHires}
+					onToggle={toggleHires}
+					defaults={getHiresDefaults(model.params)}
 				/>
 			</View>
 		</SettingSection>

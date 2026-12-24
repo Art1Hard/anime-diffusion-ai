@@ -1,6 +1,7 @@
 import { generateImage } from "@/api/generate";
 import sdApi from "@/api/sd-api";
 import { MODEL_DEFAULT_PRESETS } from "@/constants/model-presets";
+import { getAdvancedOverrides } from "@/constants/advanced-generation";
 import {
 	IImageInfo,
 	IProgressResponse,
@@ -109,6 +110,7 @@ export const useGenerationStore = create<GenerationStore>((set, get) => ({
 			isDetailedFace,
 			isHires: isSettingHires,
 			orientation,
+			advancedSettings,
 		} = settings;
 
 		const { lastImageParams, lastImageInfo, startPolling, stopPolling } = get();
@@ -160,10 +162,17 @@ export const useGenerationStore = create<GenerationStore>((set, get) => ({
 			};
 		}
 
+		const runModelPath = body.overrideSettings?.sdModelCheckpoint ?? selectedModelPath;
+		const overrides = advancedSettings[runModelPath];
+		if (body.enableHr) {
+			body = { ...body, ...getAdvancedOverrides("hires", overrides?.hires) };
+		}
+
 		if (isDetailedFace) {
+			const runModelPreset = MODEL_DEFAULT_PRESETS.find((preset) => preset.path === runModelPath) ?? modelPreset;
 			const scripts = {
 				alwaysonScripts: {
-					...buildAdetailerConfig(modelPreset),
+					...buildAdetailerConfig(runModelPreset, overrides?.adetailer),
 				},
 			};
 			body = {

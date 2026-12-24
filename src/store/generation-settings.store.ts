@@ -1,4 +1,5 @@
 import { MODEL_DEFAULT_PRESETS } from "@/constants/model-presets";
+import type { AdvancedSettingsDraft, AdvancedSettingsGroup } from "@/constants/advanced-generation";
 import { Rating } from "@/utils/rating";
 import { create } from "zustand";
 
@@ -17,6 +18,8 @@ type GenerationSettingsStore = {
 
 	isHires: boolean;
 	toggleHires: () => void;
+	advancedSettings: Record<string, Partial<Record<AdvancedSettingsGroup, AdvancedSettingsDraft>>>;
+	setAdvancedSettings: (modelPath: string, group: AdvancedSettingsGroup, draft: AdvancedSettingsDraft) => void;
 
 	rating: Rating;
 	setRating: (v: Rating) => void;
@@ -35,6 +38,7 @@ export const useGenerationSettingsStore = create<GenerationSettingsStore>(
 		selectedModelPath: MODEL_DEFAULT_PRESETS[0].path,
 		isDetailedFace: false,
 		isHires: false,
+		advancedSettings: {},
 
 		rating: "explicit",
 
@@ -53,6 +57,13 @@ export const useGenerationSettingsStore = create<GenerationSettingsStore>(
 			const { isHires } = get();
 			set({ isHires: !isHires });
 		},
+		setAdvancedSettings: (modelPath, group, draft) =>
+			set((state) => ({
+				advancedSettings: {
+					...state.advancedSettings,
+					[modelPath]: { ...state.advancedSettings[modelPath], [group]: draft },
+				},
+			})),
 		setRating: (rating) => set({ rating }),
 		setSeed: (seed) => set({ seed }),
 		setOrientation: (o) => set({ orientation: o }),
