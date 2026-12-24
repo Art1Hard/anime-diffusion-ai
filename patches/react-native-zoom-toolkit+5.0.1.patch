@@ -1,5 +1,5 @@
 diff --git a/node_modules/react-native-zoom-toolkit/src/components/gallery/GalleryGestureHandler.tsx b/node_modules/react-native-zoom-toolkit/src/components/gallery/GalleryGestureHandler.tsx
-index f04c32c..c276a98 100644
+index f04c32c..805acb1 100644
 --- a/node_modules/react-native-zoom-toolkit/src/components/gallery/GalleryGestureHandler.tsx
 +++ b/node_modules/react-native-zoom-toolkit/src/components/gallery/GalleryGestureHandler.tsx
 @@ -33,7 +33,7 @@ import { type GalleryProps } from './types';
@@ -39,7 +39,28 @@ index f04c32c..c276a98 100644
        if (!finished) return;
  
        activeIndex.value = toIndex;
-@@ -291,6 +296,10 @@ const GalleryGestureHandler = ({
+@@ -215,12 +220,14 @@ const GalleryGestureHandler = ({
+   );
+ 
+   useAnimatedReaction(
+-    () => ({
+-      width: rootSize.width.value,
+-      height: rootSize.height.value,
+-    }),
+-    () => reset(0, 0, minScale, false),
+-    [rootSize]
++    () => (vertical ? rootSize.height.value : rootSize.width.value),
++    (pageSize, previousPageSize) => {
++      // Status bar visibility changes the cross-axis size in a horizontal gallery.
++      if (previousPageSize !== null && pageSize !== previousPageSize) {
++        reset(0, 0, minScale, false);
++      }
++    },
++    [rootSize.width, rootSize.height, vertical]
+   );
+ 
+   const onGestureEndWrapper = () => {
+@@ -291,6 +298,10 @@ const GalleryGestureHandler = ({
      .maxPointers(1)
      .minVelocity(100)
      .enabled(gesturesEnabled && enablePanGestureByDoubleTap)
