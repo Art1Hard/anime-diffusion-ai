@@ -57,6 +57,16 @@ const styles = StyleSheet.create({
 	featureField: {
 		gap: 5,
 	},
+	featurePicker: {
+		backgroundColor: COLORS.surfaceLight,
+		borderRadius: 12,
+		paddingHorizontal: 10,
+		paddingVertical: 2,
+		overflow: "hidden",
+	},
+	featurePickerItem: {
+		backgroundColor: COLORS.surfaceLight,
+	},
 	featureHint: {
 		color: COLORS.textSecondary,
 	},

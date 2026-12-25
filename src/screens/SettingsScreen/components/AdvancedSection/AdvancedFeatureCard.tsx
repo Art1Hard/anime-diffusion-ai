@@ -10,6 +10,7 @@ import { useGenerationSettingsStore } from "@/store";
 import { View } from "react-native";
 import ToggleCard from "../ui/ToggleCard";
 import styles from "./styles";
+import UpscalerPicker from "./UpscalerPicker";
 
 interface AdvancedFeatureCardProps {
 	group: AdvancedSettingsGroup;
@@ -31,10 +32,24 @@ const AdvancedFeatureCard = ({
 		<ToggleCard title={title} desc={description} switchValue={enabled} switchOnValueChange={onToggle}>
 			<View style={styles.featureOptions}>
 				<StyledText variant="small" style={styles.featureHint}>
-					Leave a field empty to use the preset.
+					{group === "hires"
+						? "Leave a field empty or choose Use preset to use the model preset."
+						: "Leave a field empty to use the preset."}
 				</StyledText>
 				{ADVANCED_FIELDS[group].map((field) => {
 					const value = draft?.[field.key] ?? "";
+					if (field.key === "hrUpscaler") {
+						return (
+							<View key={field.key} style={styles.featureField}>
+								<StyledText variant="small">{field.label}</StyledText>
+								<UpscalerPicker
+									value={value}
+									preset={String(defaults.hrUpscaler ?? "Not set")}
+									onChange={(name) => setAdvancedSettings(modelPath, group, { ...draft, hrUpscaler: name })}
+								/>
+							</View>
+						);
+					}
 					const range = "range" in field ? field.range : undefined;
 					const invalid = value.trim() !== "" && parseAdvancedSetting(field, value) === undefined;
 					return (
