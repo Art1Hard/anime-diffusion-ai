@@ -35,8 +35,9 @@ const LoraPickerModal = ({ visible, onClose }: Props) => {
 		if (visible) fetchLoras();
 	}, [visible]);
 
-	const filtered = loras.filter((l) =>
-		(l.alias || l.name).toLowerCase().includes(search.toLowerCase()),
+	const query = search.trim().toLowerCase();
+	const filtered = loras.filter(({ name, alias }) =>
+		name.toLowerCase().includes(query) || alias.toLowerCase().includes(query),
 	);
 
 	const handleSelect = useCallback(
